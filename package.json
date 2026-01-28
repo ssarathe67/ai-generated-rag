@@ -1,0 +1,15 @@
+{
+  "name": "rag-chat",
+  "version": "1.0.0",
+  "description": "AI-Powered RAG Chat Application",
+  "scripts": {
+    "setup": "bash .devcontainer/post-create.sh",
+    "backend:codespaces": "cd backend && python -m uvicorn main:app --reload --host 0.0.0.0",
+    "frontend:codespaces": "cd frontend && npm run dev:codespaces",
+    "dev:codespaces": "concurrently \"npm run backend:codespaces\" \"npm run frontend:codespaces\"",
+    "setup:codespaces": "bash codespaces-setup.sh"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
